@@ -15,8 +15,8 @@ v bezplatných tarifech.
 - **Jeden hlas na zařízení** – po odeslání si prohlížeč uloží příznak do localStorage a cookie. Je to
   ochrana proti omylu, ne proti podvodu (jiný prohlížeč nebo anonymní okno = nový hlas). Soutěž stojí
   na důvěře.
-- **Výsledky** – body = hlasy pro − hlasy proti. Při remíze na prvním místě web upozorní, že rozhodne
-  středisková rada.
+- **Výsledky** – body = hlasy pro − hlasy proti. Tři nejlepší místa postupují do finále (při shodě bodů
+  na 3. místě všechny shodné návrhy) a vítěze z nich vybere středisková rada.
 - **Správa (`/admin`)** – přihlášení heslem, přepínání fází, volitelné termíny, moderace (skrýt / vrátit /
   natrvalo smazat návrh i soubor), průběžné výsledky, export do CSV pro Excel, smazání testovacích hlasů
   a po soutěži smazání jmen a kontaktů autorů.

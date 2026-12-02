@@ -167,9 +167,13 @@ export type ResultRow = PublicSubmission & {
   minus: number;
   score: number;
   rank: number;
-  tied: boolean;
+  /** Postupuje do finále: 3. místo nebo lepší (při shodě bodů na 3. místě postupují všichni shodní). */
+  finalist: boolean;
   hidden: boolean;
 };
+
+/** Kolik nejlepších míst postupuje do finále, ze kterého vybírá vítěze středisková rada. */
+export const FINALIST_PLACES = 3;
 
 export async function getResults(includeHidden = false): Promise<ResultRow[]> {
   const rows = await query<SubmissionRow & { plus: string; minus: string }>(
@@ -183,17 +187,17 @@ export async function getResults(includeHidden = false): Promise<ResultRow[]> {
     .map((r) => {
       const plus = Number(r.plus);
       const minus = Number(r.minus);
-      return { ...toPublic(r), plus, minus, score: plus - minus, rank: 0, tied: false, hidden: r.hidden };
+      return { ...toPublic(r), plus, minus, score: plus - minus, rank: 0, finalist: false, hidden: r.hidden };
     })
     .sort((x, y) => y.score - x.score || y.plus - x.plus || x.number - y.number);
 
-  // Pořadí: stejný počet bodů = stejné místo (remízu rozhoduje středisková rada).
+  // Pořadí: stejný počet bodů = stejné místo (např. 1., 2., 3., 3., 5.).
   list.forEach((r, i) => {
     r.rank = i > 0 && list[i - 1].score === r.score ? list[i - 1].rank : i + 1;
   });
   const anyVotes = list.some((r) => r.plus > 0 || r.minus > 0);
   list.forEach((r) => {
-    r.tied = anyVotes && r.rank === 1 && list.filter((o) => o.rank === 1).length > 1;
+    r.finalist = anyVotes && r.rank <= FINALIST_PLACES;
   });
   return list;
 }

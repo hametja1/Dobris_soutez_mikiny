@@ -109,7 +109,10 @@ export default function VotingBoard({ submissions }: { submissions: PublicSubmis
     return (
       <div className="success" role="status">
         <h2 style={{ marginTop: 0 }}>Děkujeme, váš hlas je uložený.</h2>
-        <p>Z tohoto zařízení už znovu hlasovat nelze. Výsledky zveřejníme po skončení hlasování.</p>
+        <p>
+          Z tohoto zařízení už znovu hlasovat nelze. Výsledky zveřejníme po skončení hlasování. Tři nejlepší
+          návrhy postoupí do finále, vítěze vybere středisková rada.
+        </p>
         {error && <p className="small">{error}</p>}
       </div>
     );

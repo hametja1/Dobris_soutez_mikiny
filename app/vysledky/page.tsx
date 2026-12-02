@@ -21,14 +21,13 @@ export default async function ResultsPage() {
   }
 
   const results = await getResults();
-  const winnerTied = results.length > 1 && results[0].tied;
 
   return (
     <>
       <h1>Výsledky</h1>
       <p className="lead">
-        Body = hlasy pro minus hlasy proti.
-        {winnerTied && " Na prvním místě je remíza – vítěze vybere středisková rada."}
+        Body = hlasy pro minus hlasy proti. Tři nejlepší návrhy postupují do finále a vítěze z nich vybere
+        středisková rada. Při shodě bodů na 3. místě postupují všechny shodné návrhy.
       </p>
       <ResultsList results={results} />
     </>

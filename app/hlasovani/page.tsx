@@ -38,7 +38,8 @@ export default async function VotingPage() {
       <h1>Hlasování</h1>
       <p className="lead">
         Dejte 2 hlasy pro – dvěma různým návrhům, nebo oba jednomu. Pokud chcete, přidejte i 1 hlas proti
-        návrhu, který se vám nelíbí. Z jednoho zařízení lze hlasovat jen jednou.
+        návrhu, který se vám nelíbí. Z jednoho zařízení lze hlasovat jen jednou. Tři návrhy s nejvíce body
+        postoupí do finále a z nich vybere vítěze středisková rada.
         {settings.votingUntil && ` Hlasovat můžete do ${formatDateTime(settings.votingUntil)}.`}
       </p>
       {submissions.length < 2 ? (
