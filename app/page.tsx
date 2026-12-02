@@ -68,7 +68,7 @@ export default async function HomePage() {
             <li>Oba hlasy pro můžete dát i jednomu návrhu.</li>
             <li>Hlas proti je dobrovolný, jen spolu s oběma hlasy pro a jinému návrhu.</li>
             <li>Z jednoho zařízení lze hlasovat jednou. Hlasovat smíte i pro svůj návrh.</li>
-            <li>Při rovnosti bodů rozhodne středisková rada.</li>
+            <li>Ze tří nejlepších návrhů potom vybere finálního vítěze středisková rada.</li>
           </ul>
         </div>
       </div>
